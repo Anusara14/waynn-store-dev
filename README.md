@@ -1,4 +1,4 @@
-# WayNN E-Commerce Website
+# WAYNN E-Commerce Website
 
 A modern, multi-page e-commerce website for the apparel brand "WayNN" built with React, Firebase, and Tailwind CSS.
 
