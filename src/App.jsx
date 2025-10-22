@@ -78,6 +78,9 @@ function Navbar({ currentView, setCurrentView }) {
       setCurrentView({ page: 'category', category, subCategory });
     } else if (category === 'gifts') {
       setCurrentView({ page: 'category', category: 'gifts', subCategory: 'all' });
+    } else {
+      // For other categories, show all products in that category
+      setCurrentView({ page: 'category', category, subCategory: 'all' });
     }
     setActiveDropdown(null);
     setMobileMenuOpen(false);
@@ -125,7 +128,7 @@ function Navbar({ currentView, setCurrentView }) {
               {Object.entries(NAVIGATION_STRUCTURE).map(([key, navItem]) => (
                 <div
                   key={key}
-                  className="relative group"
+                  className="relative"
                   onMouseEnter={() => navItem.columns.length > 0 && setActiveDropdown(key)}
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
@@ -138,7 +141,7 @@ function Navbar({ currentView, setCurrentView }) {
                   
                   {/* Mega Menu Dropdown */}
                   {navItem.columns.length > 0 && (
-                    <div className={`absolute left-0 top-full mt-2 bg-white shadow-xl border border-gray-200 rounded-lg p-6 min-w-[600px] z-50 transition-all duration-200 ${activeDropdown === key ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}>
+                    <div className={`absolute left-0 top-full mt-0 bg-white shadow-xl border border-gray-200 rounded-lg p-6 min-w-[700px] transition-all duration-150 ${activeDropdown === key ? 'opacity-100 visible' : 'opacity-0 invisible'}`} style={{ pointerEvents: activeDropdown === key ? 'auto' : 'none' }}>
                       <div className="grid grid-cols-3 gap-8">
                         {navItem.columns.map((column, idx) => (
                           <div key={idx}>
@@ -150,7 +153,7 @@ function Navbar({ currentView, setCurrentView }) {
                                 <li key={item}>
                                   <button
                                     onClick={() => handleCategoryClick(key, item)}
-                                    className="text-gray-600 hover:text-gray-900 text-sm block w-full text-left"
+                                    className="text-gray-600 hover:text-gray-900 text-sm block w-full text-left hover:bg-gray-100 px-2 py-1 rounded"
                                   >
                                     {formatLabel(item)}
                                   </button>
